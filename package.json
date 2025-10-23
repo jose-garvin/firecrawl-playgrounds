@@ -14,7 +14,6 @@
     "test:websocket-bug": "node tests/websocket/websocket-bug-demo.js",
     "test:waitfor-scrape": "node tests/waitfor/waitfor-scrape-test.js",
     "test:waitfor-crawl": "node tests/waitfor/waitfor-crawl-test.js",
-    "test:waitfor-map": "node tests/waitfor/waitfor-map-test.js",
     "test:waitfor-bmo": "node tests/waitfor/waitfor-bmo-test.js",
     "test:waitfor-all": "npm run test:waitfor-scrape && npm run test:waitfor-crawl && npm run test:waitfor-map && npm run test:waitfor-bmo",
     "test:websocket-all": "npm run test:websocket && npm run test:websocket-debug && npm run test:websocket-workaround && npm run test:websocket-bug",

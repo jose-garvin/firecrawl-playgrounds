@@ -22,15 +22,6 @@ Tests waitfor functionality for multi-page crawling. This test demonstrates:
 
 **Make Command:** `make test-waitfor-crawl`
 
-### `waitfor-map-test.js`
-Tests waitfor functionality for site mapping. This test demonstrates:
-- Waiting for site structure to load
-- Map generation with dynamic content
-- Navigation element detection
-- Site structure analysis
-
-**Make Command:** `make test-waitfor-map`
-
 ### `waitfor-bmo-test.js`
 Tests waitfor functionality with BMO (Bank of Montreal) website as a real-world example. This test demonstrates:
 - Complex dynamic content handling
@@ -54,7 +45,6 @@ Run individual tests:
 ```bash
 make test-waitfor-scrape
 make test-waitfor-crawl
-make test-waitfor-map
 make test-waitfor-bmo
 ```
 

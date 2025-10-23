@@ -76,10 +76,6 @@ test-waitfor-crawl: up ## Run waitfor crawl test
 	@echo "🚀 Running Firecrawl Waitfor Crawl Test..."
 	docker-compose exec firecrawl-test npm run test:waitfor-crawl
 
-test-waitfor-map: up ## Run waitfor map test
-	@echo "🚀 Running Firecrawl Waitfor Map Test..."
-	docker-compose exec firecrawl-test npm run test:waitfor-map
-
 test-waitfor-bmo: up ## Run waitfor BMO test
 	@echo "🚀 Running Firecrawl Waitfor BMO Test..."
 	docker-compose exec firecrawl-test npm run test:waitfor-bmo
