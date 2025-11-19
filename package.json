@@ -21,7 +21,7 @@
     "install-deps": "npm install"
   },
   "dependencies": {
-    "@mendable/firecrawl-js": "^4.4.1"
+    "@mendable/firecrawl-js": "^4.6.1"
   },
   "devDependencies": {
     "dotenv": "^16.4.5"
