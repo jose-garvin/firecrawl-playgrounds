@@ -16,12 +16,14 @@
     "test:waitfor-crawl": "node tests/waitfor/waitfor-crawl-test.js",
     "test:waitfor-bmo": "node tests/waitfor/waitfor-bmo-test.js",
     "test:waitfor-all": "npm run test:waitfor-scrape && npm run test:waitfor-crawl && npm run test:waitfor-map && npm run test:waitfor-bmo",
+    "test:document-parsing": "node tests/document-parsing/excel-scrape-test.js",
+    "recover-crawl-data": "node tests/document-parsing/recover-crawl-data.js",
     "test:websocket-all": "npm run test:websocket && npm run test:websocket-debug && npm run test:websocket-workaround && npm run test:websocket-bug",
     "test:all": "npm run test:sync && npm run test:async && npm run test:performance && npm run test:websocket-all && npm run test:waitfor-all",
     "install-deps": "npm install"
   },
   "dependencies": {
-    "@mendable/firecrawl-js": "^4.6.1"
+    "@mendable/firecrawl-js": "^4.4.1"
   },
   "devDependencies": {
     "dotenv": "^16.4.5"

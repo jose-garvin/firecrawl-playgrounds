@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   firecrawl-test:
     image: node:22.16.0-bookworm-slim

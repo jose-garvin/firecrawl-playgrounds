@@ -1,7 +1,7 @@
 # Firecrawl2 Testing Playground Makefile
 # This Makefile provides convenient commands to test Firecrawl2 features
 
-.PHONY: help build up down shell install test-sync test-async test-websocket test-all clean logs
+.PHONY: help build up down shell install update-deps test-sync test-async test-websocket test-all clean logs
 
 # Default target
 help: ## Show this help message
@@ -35,6 +35,11 @@ logs: ## Show container logs
 # Setup commands
 install: up ## Install dependencies in the container
 	docker-compose exec firecrawl-test npm install
+
+update-deps: up ## Update all dependencies to latest versions
+	@echo "🔄 Updating all dependencies..."
+	docker-compose exec firecrawl-test npm update
+	@echo "✅ Dependencies updated!"
 
 setup: install ## Complete setup (install dependencies)
 	@echo "✅ Setup complete! Make sure to set your FIRECRAWL_API_KEY in .env file"
@@ -83,6 +88,21 @@ test-waitfor-bmo: up ## Run waitfor BMO test
 test-waitfor-all: up ## Run all waitfor tests
 	@echo "🚀 Running All Firecrawl Waitfor Tests..."
 	docker-compose exec firecrawl-test npm run test:waitfor-all
+
+test-document-parsing: up ## Run document parsing test (Excel file)
+	@echo "📄 Running Firecrawl Document Parsing Test..."
+	docker-compose exec firecrawl-test npm run test:document-parsing
+
+recover-crawl-data: up ## Recover crawl data from Firecrawl using jobId (usage: make recover-crawl-data JOB_ID=abc123)
+	@if [ -z "$(JOB_ID)" ]; then \
+		echo "❌ Error: JOB_ID is required"; \
+		echo "Usage: make recover-crawl-data JOB_ID=<jobId>"; \
+		echo "Example: make recover-crawl-data JOB_ID=abc123def456"; \
+		exit 1; \
+	fi
+	@echo "🔍 Recovering crawl data from Firecrawl..."
+	@echo "Job ID: $(JOB_ID)"
+	docker-compose exec -e JOB_ID=$(JOB_ID) firecrawl-test npm run recover-crawl-data $(JOB_ID)
 
 test-websocket-all: up ## Run all websocket tests
 	@echo "🚀 Running All Firecrawl WebSocket Tests..."
